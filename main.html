@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乗車・降車アプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="qr-scan-screen" class="screen active">
+        <h1>乗車QRコード読み取り</h1>
+        <div class="qr-area">
+            [Image of a stylized QR code icon in a square frame]
+            <p>QRコードを読み取ってください</p>
+        </div>
+        <p class="simulation-note">※ハッカソン用のシミュレーションです。**「次へ」ボタン**で降車駅登録へ進みます。</p>
+        <button id="next-to-register" class="btn primary">次へ</button>
+    </div>
+
+    <div id="station-register-screen" class="screen">
+        <h1>降車駅の登録</h1>
+        <form id="station-form">
+            <div class="input-group">
+                <label for="station-name">降車駅名</label>
+                <input type="text" id="station-name" name="station-name" required placeholder="例: 東京駅">
+            </div>
+            <button type="submit" class="btn primary">登録する</button>
+        </form>
+    </div>
+
+    <div id="usage-display-screen" class="screen">
+        <h1>ご利用状況</h1>
+        <div class="display-box">
+            <h2>⏱️ 利用時間</h2>
+            <p id="elapsed-time" class="time-display">00:00:00</p>
+        </div>
+        <div class="display-box">
+            <h2>💰 概算料金</h2>
+            <p id="current-fare" class="fare-display">0円</p>
+            <p class="rate-note">※150円/30分で計算中</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
